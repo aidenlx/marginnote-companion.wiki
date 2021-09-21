@@ -1,7 +1,6 @@
-Work in progress...
+# Main Page
 
-- [Getting started](./getting-started)
-- [Templates setup](./templates)
-
-
-
+- [Getting started](./Getting-Started)
+- [Templates setup](./Templates)
+  - [Template Syntax Manual](./Template-Syntax)
+- [Import video note](./Video-Note)
