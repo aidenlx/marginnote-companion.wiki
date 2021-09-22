@@ -1,5 +1,7 @@
 # Template Syntax Manual
 
+The template system use [mustache.js](https://github.com/janl/mustache.js/), you can [check here](#common-syntax-feature) for some common syntax feature
+
 ## General
 
 ### Text
@@ -124,3 +126,70 @@ Options can be chained: `{{Query.Page.DocTitle}}` -> `page=1,2&doc-title=...`
 Default Priority: Title > Excerpt > AllText (title + excerpt + comments)
 
 - `{{Summary.Title}}`, `{{Summary.Excerpt}}`, `{{Summary.AllText}}`: produce only selected content, empty if not available
+
+## Common Syntax Feature
+
+you can [check here](http://mustache.github.io/mustache.5.html) for a language-agnostic overview of mustache's template syntax.
+
+### Sections
+
+Sections render blocks of text zero or more times, depending on the value of the key in the current context.
+
+A section begins with a pound and ends with a slash. That is, `{{#person}}` begins a `person` section, while `{{/person}}` ends it. The text between the two tags is referred to as that section's "block".
+
+The behavior of the section is determined by the value of the key.
+
+#### False Values or Empty Lists
+
+If the `person` key does not exist, or exists and has a value of `null`, `undefined`, `false`, `0`, or `NaN`, or is an empty string or an empty list, the block will not be rendered.
+
+View:
+
+```json
+{
+  "person": false
+}
+```
+
+Template:
+
+```html
+Shown. {{#person}} Never shown! {{/person}}
+```
+
+Output:
+
+```html
+Shown.
+```
+
+### Inverted Sections
+
+An inverted section begins with a caret (hat) and ends with a slash. That is `{{^person}}` begins a "person" inverted section while `{{/person}}` ends it.
+
+While sections can be used to render text one or more times based on the value of the key, inverted sections may render text once based on the inverse value of the key. That is, they will be rendered if the key doesn't exist, is false, or is an empty list.
+
+Template:
+
+```html
+{{#repo}}
+  <b>{{name}}</b>
+{{/repo}}
+{{^repo}}
+  No repos :(
+{{/repo}}
+```
+
+Hash:
+
+```json
+{
+  "repo": []
+}
+```
+
+Output:
+
+```txt
+No repos :(
+```
