@@ -9,7 +9,7 @@ With MarginNote Companion, you can import three types of data from MarginNote: s
 
 You can use the following ways to insert MarginNote data:
 
-- select-paste (Desktop only): select item in MarginNote and paste in obsidian
+- select-paste: select item in MarginNote and paste in obsidian
 - `Insert to active note` Command
 - Hotkey ([Setup](https://help.obsidian.md/Customization/Custom+hotkeys)): Use specified hotkey with a keyboard
 - Gesture (Mobile only, [Setup](./assets/mobile-toolbar.gif)): [Swipe from top to buttom](./assets/swipe-from-top.mp4)
