@@ -123,9 +123,15 @@ Options can be chained: `{{Query.Page.DocTitle}}` -> `page=1,2&doc-title=...`
 
 ### Summary
 
-Default Priority: Title > Excerpt > AllText (title + excerpt + comments)
+Default Priority: Title > Excerpt > AllText (excerpt + comments)
 
 - `{{Summary.Title}}`, `{{Summary.Excerpt}}`, `{{Summary.AllText}}`: produce only selected content, empty if not available
+
+You can use the following to get excerpt, comments (text only) and title: 
+
+```
+{{Summary.Title}}: {{Summary.AllText}}
+```
 
 ## Common Syntax Feature
 
